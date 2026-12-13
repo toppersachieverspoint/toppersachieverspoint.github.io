@@ -388,9 +388,155 @@
       </div>
     </section>
 
-    <!-- COMMIT 4 SECTIONS YAHAN AAYENGE (Enquiry Form + Contact + Footer) -->
+    <!-- ================= CONTACT & ENQUIRY SECTION ================= -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Get in Touch</p>
+          <h2>Book Your Free Demo Class Today</h2>
+          <p class="section-subtitle">
+            Have questions about batches, subjects, or fees? Visit our center, call directly, or send a quick enquiry below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Left Side: Institute Contact Details -->
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <p class="contact-intro">
+              Reach out to <strong>Aman Kumar</strong> to schedule a free 2-day demo class and see our teaching style firsthand.
+            </p>
+
+            <address class="contact-details">
+              <div class="contact-item">
+                <h4>Institute Address</h4>
+                <!-- Baad mein agar area ya city ka naam add karna ho toh yahan jod dena -->
+                <p>K-1515, K-2 Block</p>
+              </div>
+
+              <div class="contact-item">
+                <h4>Phone & WhatsApp</h4>
+                <p><a href="tel:+918447283012">+91 84472 83012</a></p>
+              </div>
+
+              <div class="contact-item">
+                <h4>Courses Offered</h4>
+                <p>Classes 1–10 (All Subjects) • Classes 11–12 (Economics, Pol. Science, History, Geography, Business Studies)</p>
+              </div>
+            </address>
+
+            <div class="contact-actions">
+              <a href="tel:+918447283012" class="btn btn-primary">Call Now</a>
+              <a href="https://wa.me/918447283012?text=Hello%20Sir%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20class%20at%20Topper%27s%20Achievers%20Point." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                WhatsApp Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Free Demo Enquiry Form -->
+          <div id="enquiry" class="enquiry-card">
+            <h3>Send an Enquiry</h3>
+            <p class="enquiry-subtext">Fill in your details and we will get back to you shortly.</p>
+
+            <form id="enquiryForm" class="enquiry-form" action="#" method="post">
+              <div class="form-group">
+                <label for="student-name">Student / Parent Name *</label>
+                <input type="text" id="student-name" name="studentName" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="student-phone">Phone / WhatsApp Number *</label>
+                <input type="tel" id="student-phone" name="phone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" maxlength="10" required>
+              </div>
+
+              <div class="form-group">
+                <label for="student-class">Select Class *</label>
+                <select id="student-class" name="studentClass" required>
+                  <option value="" disabled selected>Choose a class</option>
+                  <optgroup label="Primary & Middle School (All Subjects)">
+                    <option value="Class 1–5 (All Subjects)">Classes 1st to 5th</option>
+                    <option value="Class 6–8 (All Subjects)">Classes 6th to 8th</option>
+                  </optgroup>
+                  <optgroup label="Board Foundation (All Subjects)">
+                    <option value="Class 9 (All Subjects)">Class 9th</option>
+                    <option value="Class 10 (All Subjects)">Class 10th</option>
+                  </optgroup>
+                  <optgroup label="Senior Secondary (Humanities & Business Studies)">
+                    <option value="Class 11">Class 11th</option>
+                    <option value="Class 12">Class 12th</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="student-message">Subjects / Query (Optional)</label>
+                <textarea id="student-message" name="message" rows="4" placeholder="Mention specific subjects (e.g. Economics, History) or any question..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Request Free Demo Class</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
   </main>
 
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <h3>Topper's Achievers Point</h3>
+        <p>
+          Quality, concept-driven offline coaching for Classes 1 to 12 led by Aman Kumar (7+ Years Experience).
+          Focused batches built for steady academic growth and board excellence.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#mentor">Our Mentor</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-courses">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#courses">Classes 1–5 (All Subjects)</a></li>
+          <li><a href="#courses">Classes 6–8 (All Subjects)</a></li>
+          <li><a href="#courses">Classes 9–10 (Board Prep)</a></li>
+          <li><a href="#courses">Classes 11–12 (Humanities & BST)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Reach Us</h4>
+        <p>K-1515, K-2 Block</p>
+        <p>Phone / WhatsApp: <a href="tel:+918447283012">8447283012</a></p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Topper's Achievers Point. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (CSS mein bottom-right par fix karenge) -->
+  <a href="https://wa.me/918447283012?text=Hello%20Sir%2C%20I%20want%20to%20enquire%20about%20coaching%20classes." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+    WhatsApp
+  </a>
 </body>
 </html>
