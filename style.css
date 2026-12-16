@@ -2,6 +2,8 @@
 :root {
   --primary: #1e3a8a;       /* Royal Navy Blue */
   --primary-dark: #172554;  /* Deep Navy (Hover / Footer) */
+  --primary-light: #eff6ff; /* Soft Ice Blue (Card footer & badges) */
+  --accent-hover: #d97706;  /* Deep Gold (Hover effect) */
   --accent: #f59e0b;        /* Warm Gold */
   --bg-light: #f8fafc;      /* Soft Light Section BG */
   --white: #ffffff;
@@ -52,4 +54,201 @@ ul {
 
 section {
   padding: 72px 0;
+}
+
+/* ================= 2. REUSABLE BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-secondary,
+.btn-outline {
+  background-color: var(--white);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+/* ================= 3. NAVBAR ================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 20px;
+}
+
+header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+header nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: var(--primary);
+}
+
+.menu-toggle,
+.nav-toggle,
+.hamburger {
+  display: none;
+}
+
+/* ================= 4. HERO SECTION ================= */
+.hero {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  padding: 64px 0 76px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  color: var(--text-dark);
+  margin: 14px 0 18px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.hero-actions,
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ================= 5. HERO ADMISSION CARD ================= */
+.hero-card {
+  background-color: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.hero-card-header {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 22px 24px;
+}
+
+.card-pill {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hero-card-header h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.hero-card-list {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-card-list li {
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.hero-card-list strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.hero-card-list span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.hero-card-footer {
+  background-color: var(--primary-light);
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-card-footer p {
+  font-size: 0.88rem;
+  margin-bottom: 0;
+  color: var(--text-dark);
+}
+
+.hero-card-footer a {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.hero-card-footer a:hover {
+  text-decoration: underline;
 }
