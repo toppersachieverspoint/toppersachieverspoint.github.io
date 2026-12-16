@@ -1042,3 +1042,394 @@ section[id*="review"] article > :last-child small,
   font-size: 0.85rem;
   color: #94a3b8;
 }
+
+/* ================= 15. CONTACT BOX POLISH & FLOATING WHATSAPP ================= */
+.contact-grid > div:first-child strong {
+  display: inline;
+  color: var(--white);
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.contact-grid > div:first-child > div:has(.btn),
+.contact-actions,
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.contact-grid > div:first-child a.btn-primary {
+  background-color: var(--white);
+  color: var(--primary);
+  border-color: var(--white);
+}
+
+.contact-grid > div:first-child a.btn-primary:hover {
+  background-color: var(--primary-light);
+  text-decoration: none;
+}
+
+.contact-grid > div:first-child a.btn-secondary,
+.contact-grid > div:first-child a.btn-outline,
+.contact-grid > div:first-child a.btn-whatsapp {
+  background-color: #16a34a;
+  color: var(--white);
+  border-color: #16a34a;
+}
+
+.contact-grid > div:first-child a.btn-secondary:hover,
+.contact-grid > div:first-child a.btn-outline:hover,
+.contact-grid > div:first-child a.btn-whatsapp:hover {
+  background-color: #15803d;
+  border-color: #15803d;
+  text-decoration: none;
+}
+
+/* Sticky Floating WhatsApp Button */
+.whatsapp-float,
+.floating-whatsapp,
+footer + a,
+body > a:last-of-type {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  background-color: #16a34a;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.whatsapp-float:hover,
+.floating-whatsapp:hover,
+footer + a:hover,
+body > a:last-of-type:hover {
+  background-color: #15803d;
+  transform: translateY(-3px);
+}
+
+/* ================= 16. COMPLETE RESPONSIVE DESIGN (TABLET & MOBILE) ================= */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 992px) {
+  .hero-grid,
+  .mentor-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-stats,
+  .stats-grid,
+  .trust-grid,
+  .hero-grid + div,
+  .why-grid,
+  .features-grid,
+  .benefits-grid,
+  section[id*="why"] .container > div:last-child,
+  .results-grid,
+  section[id*="result"] .container > div:has(article),
+  .reviews-grid,
+  .testimonials-grid,
+  section[id*="review"] .container > div:has(article) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header nav ul {
+    display: none;
+  }
+
+  .menu-toggle,
+  .nav-toggle,
+  .hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+  }
+
+  section {
+    padding: 46px 0;
+  }
+
+  /* ---- 1. MOBILE NAVBAR (Clean Logo Left + Menu Right, No Clipping) ---- */
+  header .container {
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  header .container > a:first-child > :first-child,
+  header .container > div:first-child > :first-child {
+    font-size: 0.98rem;
+  }
+
+  header .container > a:first-child > :last-child,
+  header .container > div:first-child > :last-child {
+    font-size: 0.72rem;
+  }
+
+  /* Hero mein CTA button already hai, isliye phone navbar se extra links/button hide karo */
+  header a.btn,
+  header .container > div:has(.btn) a:not(.btn) {
+    display: none;
+  }
+
+  /* ---- 2. HERO SECTION & ADMISSION CARD ---- */
+  .hero {
+    padding: 32px 0 44px;
+  }
+
+  .hero h1 {
+    font-size: 1.85rem;
+    line-height: 1.22;
+    margin: 12px 0 14px;
+  }
+
+  .hero p {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions .btn,
+  .hero-buttons .btn {
+    width: 100%;
+    padding: 11px 18px;
+    font-size: 0.92rem;
+  }
+
+  .hero-card-header {
+    padding: 18px 18px;
+  }
+
+  .hero-card-header h3 {
+    font-size: 1.15rem;
+  }
+
+  .hero-card-list {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .hero-card-footer {
+    padding: 14px 18px;
+  }
+
+  /* ---- 3. STATS BAR (2x2 Compact Grid) ---- */
+  .hero-stats,
+  .stats-grid,
+  .trust-grid,
+  .hero-grid + div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero-stats > *,
+  .stats-grid > *,
+  .trust-grid > *,
+  .hero-grid + div > * {
+    padding: 14px 10px;
+  }
+
+  .hero-stats h3,
+  .hero-stats strong,
+  .stats-grid h3,
+  .stats-grid strong,
+  .hero-grid + div h3,
+  .hero-grid + div strong {
+    font-size: 1.12rem;
+  }
+
+  .hero-stats p,
+  .hero-stats span,
+  .stats-grid p,
+  .stats-grid span,
+  .hero-grid + div p,
+  .hero-grid + div span {
+    font-size: 0.78rem;
+  }
+
+  /* ---- 4. SHARED SECTION HEADINGS ---- */
+  .section-header,
+  #courses .container > div:first-child:not(.courses-grid),
+  section[id*="why"] .container > div:first-child:not(:last-child) {
+    margin-bottom: 28px;
+  }
+
+  .section-header h2,
+  section h2 {
+    font-size: 1.55rem;
+  }
+
+  .section-header p {
+    font-size: 0.88rem;
+  }
+
+  /* ---- 5. COURSES & WHY CHOOSE US ---- */
+  .courses-grid,
+  .why-grid,
+  .features-grid,
+  .benefits-grid,
+  section[id*="why"] .container > div:last-child,
+  .reviews-grid,
+  .testimonials-grid,
+  section[id*="review"] .container > div:has(article) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .course-card {
+    padding: 20px 18px;
+  }
+
+  .course-card h3 {
+    font-size: 1.18rem;
+  }
+
+  .why-card,
+  .feature-card,
+  .benefit-card,
+  section[id*="why"] article,
+  section[id*="why"] .container > div:last-child > div {
+    padding: 20px 18px;
+  }
+
+  /* ---- 6. MENTOR SECTION ---- */
+  section[id*="mentor"] img {
+    height: 270px;
+  }
+
+  section[id*="mentor"] ul {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  section[id*="mentor"] .btn {
+    width: 100%;
+  }
+
+  /* ---- 7. RESULTS SECTION (Compact 2x3 Symmetric Grid) ---- */
+  .results-grid,
+  section[id*="result"] .container > div:has(article) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .result-card,
+  section[id*="result"] article {
+    padding: 16px 10px;
+    border-radius: 12px;
+  }
+
+  section[id*="result"] article h3 {
+    font-size: 0.96rem;
+    margin-bottom: 2px;
+  }
+
+  section[id*="result"] article p {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  section[id*="result"] .result-score,
+  section[id*="result"] .score-badge {
+    padding: 7px 16px;
+    border-radius: 10px;
+    margin: 10px 0;
+  }
+
+  section[id*="result"] .result-score strong,
+  section[id*="result"] .result-score span:first-child,
+  section[id*="result"] .score-badge strong,
+  section[id*="result"] .score-badge span:first-child {
+    font-size: 1.18rem;
+  }
+
+  section[id*="result"] .result-score p,
+  section[id*="result"] .result-score span:not(:first-child),
+  section[id*="result"] .score-badge p,
+  section[id*="result"] .score-badge span:not(:first-child) {
+    font-size: 0.64rem;
+  }
+
+  /* ---- 8. REVIEWS & CONTACT SECTION ---- */
+  .review-card,
+  .testimonial-card,
+  section[id*="review"] article {
+    padding: 20px 18px;
+  }
+
+  .contact-info,
+  .contact-details,
+  .contact-grid > div:first-child,
+  #enquiry,
+  .enquiry-form-box,
+  .contact-grid > div:last-child {
+    padding: 24px 18px;
+  }
+
+  .contact-grid > div:first-child > div:has(.btn) .btn,
+  .contact-actions .btn,
+  .contact-buttons .btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+
+  /* ---- 9. FOOTER (Clean 2-Column Compact Layout) ---- */
+  .footer {
+    padding: 44px 0 74px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 18px;
+    padding-bottom: 28px;
+  }
+
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    padding-top: 18px;
+    font-size: 0.8rem;
+  }
+
+  /* ---- 10. FLOATING WHATSAPP BUTTON ---- */
+  .whatsapp-float,
+  .floating-whatsapp,
+  footer + a,
+  body > a:last-of-type {
+    bottom: 14px;
+    right: 14px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
