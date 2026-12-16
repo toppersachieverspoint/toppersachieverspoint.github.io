@@ -1,8 +1,8 @@
 /* ================= 1. DESIGN VARIABLES & RESET ================= */
 :root {
-  --primary: #1e3a8a;       /* Royal Navy Blue */
-  --primary-dark: #172554;  /* Deep Navy (Hover / Footer) */
-  --primary-light: #eff6ff; /* Soft Ice Blue (Card footer & badges) */
+  --primary: #2563eb;       /* Fresh Royal Blue */
+  --primary-dark: #1d4ed8;  /* Crisp Hover Blue */
+  --primary-light: #eff6ff; /* Soft Sky Blue Tint */
   --accent-hover: #d97706;  /* Deep Gold (Hover effect) */
   --accent: #f59e0b;        /* Warm Gold */
   --bg-light: #f8fafc;      /* Soft Light Section BG */
@@ -686,7 +686,7 @@ section[id*="result"],
 section[id*="result"] .container > div:has(article) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 24px;
 }
 
 .result-card,
@@ -695,7 +695,7 @@ section[id*="result"] article {
   border: 1px solid var(--border);
   border-top: 4px solid var(--accent);
   border-radius: 14px;
-  padding: 24px 22px;
+  padding: 26px 22px;
   text-align: center;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -711,33 +711,65 @@ section[id*="result"] article:hover {
 section[id*="result"] article h3 {
   font-size: 1.15rem;
   color: var(--text-dark);
-  margin: 8px 0 6px;
-}
-
-section[id*="result"] article strong,
-.result-score,
-.score-badge {
-  display: inline-block;
-  background-color: var(--primary);
-  color: var(--white);
-  font-size: 1.05rem;
-  font-weight: 700;
-  padding: 6px 16px;
-  border-radius: 999px;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 section[id*="result"] article p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   margin-bottom: 6px;
+}
+
+/* Score Pill Fix: Percentage aur Overall dono crisp dikhenge */
+section[id*="result"] .result-score,
+section[id*="result"] .score-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: var(--white);
+  padding: 10px 28px;
+  border-radius: 14px;
+  margin: 14px 0;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+}
+
+section[id*="result"] .result-score *,
+section[id*="result"] .score-badge * {
+  background: transparent;
+  color: var(--white);
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+section[id*="result"] .result-score strong,
+section[id*="result"] .result-score span:first-child,
+section[id*="result"] .score-badge strong,
+section[id*="result"] .score-badge span:first-child {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+section[id*="result"] .result-score p,
+section[id*="result"] .result-score span:not(:first-child),
+section[id*="result"] .score-badge p,
+section[id*="result"] .score-badge span:not(:first-child) {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #dbeafe;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-top: 2px;
 }
 
 .results-note {
   text-align: center;
   font-size: 0.85rem;
   color: var(--text-muted);
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 /* ================= 12. STUDENT & PARENT REVIEWS ================= */
@@ -752,7 +784,7 @@ section[id*="review"],
 section[id*="review"] .container > div:has(article) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 24px;
 }
 
 .review-card,
@@ -760,6 +792,7 @@ section[id*="review"] .container > div:has(article) {
 section[id*="review"] article {
   background-color: var(--white);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
   border-radius: 14px;
   padding: 26px 24px;
   box-shadow: var(--shadow);
@@ -775,14 +808,6 @@ section[id*="review"] article:hover {
   transform: translateY(-4px);
 }
 
-.review-stars,
-.stars {
-  color: var(--accent);
-  font-size: 1.05rem;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
 section[id*="review"] article p,
 section[id*="review"] blockquote {
   font-size: 0.92rem;
@@ -791,21 +816,46 @@ section[id*="review"] blockquote {
   margin-bottom: 18px;
 }
 
+/* Golden Stars Fix (grey override hatakar bright gold) */
+section[id*="review"] article .review-stars,
+section[id*="review"] article .review-rating,
+section[id*="review"] article .stars,
+section[id*="review"] article .rating,
+section[id*="review"] article > :first-child {
+  color: #f59e0b;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+/* Reviewer Name aur Class ko cleanly 2 lines mein stack karo */
+section[id*="review"] article > :last-child {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+section[id*="review"] article > :last-child strong,
 section[id*="review"] article h3,
 section[id*="review"] article h4,
 .reviewer-name {
-  font-size: 1rem;
+  display: block;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--text-dark);
   margin-bottom: 2px;
 }
 
-.reviewer-meta,
-section[id*="review"] article span {
+section[id*="review"] article > :last-child span,
+section[id*="review"] article > :last-child small,
+.reviewer-meta {
+  display: block;
   font-size: 0.82rem;
   color: var(--primary);
   font-weight: 500;
 }
+
 
 /* ================= 13. CONTACT & ENQUIRY FORM ================= */
 #contact,
@@ -940,7 +990,7 @@ section[id*="review"] article span {
 
 /* ================= 14. FOOTER ================= */
 .footer {
-  background-color: var(--primary-dark);
+  background-color: #0f172a;
   color: #cbd5e1;
   padding: 60px 0 24px;
 }
