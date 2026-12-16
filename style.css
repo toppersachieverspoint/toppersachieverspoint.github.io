@@ -252,3 +252,243 @@ header nav a:hover {
 .hero-card-footer a:hover {
   text-decoration: underline;
 }
+
+/* ================= 5B. NAVBAR & HERO POLISH ================= */
+.container {
+  width: 92%;
+}
+
+/* Logo ko 2 clean lines mein stack karo */
+header .container > a:first-child,
+header .container > div:first-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+header .container > a:first-child > :first-child,
+header .container > div:first-child > :first-child {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+header .container > a:first-child > :last-child,
+header .container > div:first-child > :last-child {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Nav links ek hi straight line mein rakho */
+header nav ul {
+  gap: 18px;
+}
+
+header nav a {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Right side Phone + Button ko side-by-side align karo */
+header .container > div:has(.btn),
+.nav-actions,
+.nav-cta,
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+header .container > div:has(.btn) a:not(.btn) {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+header .btn {
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+/* Hero top pill badge */
+.hero-grid > div:first-child > :first-child {
+  display: inline-block;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* Hero WhatsApp button styling */
+.btn-whatsapp,
+.hero-actions a:nth-child(2),
+.hero-buttons a:nth-child(2) {
+  background-color: var(--white);
+  color: #15803d;
+  border-color: #16a34a;
+}
+
+.btn-whatsapp:hover,
+.hero-actions a:nth-child(2):hover,
+.hero-buttons a:nth-child(2):hover {
+  background-color: #f0fdf4;
+  transform: translateY(-2px);
+}
+
+/* Hero buttons ke niche wali small note line */
+.hero-grid > div:first-child > p:last-child {
+  margin-top: 16px;
+  margin-bottom: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ================= 6. SHARED SECTION HEADINGS ================= */
+.section-header,
+#courses .container > div:first-child:not(.courses-grid) {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+
+.section-header span,
+.section-tag,
+.section-eyebrow,
+#courses .container > div:first-child:not(.courses-grid) > span:first-child,
+#courses .container > div:first-child:not(.courses-grid) > p:first-child {
+  display: inline-block;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.section-header h2,
+section h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.section-header p,
+#courses .container > div:first-child:not(.courses-grid) > p:last-child {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+/* ================= 7. COURSES SECTION ================= */
+.courses {
+  background-color: var(--bg-light);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.course-card {
+  background-color: var(--white);
+  border: 1.5px solid #93c5fd;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+
+
+
+.course-badge {
+  align-self: flex-start;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.featured-card .course-badge {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.course-card h3 {
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.course-subjects {
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+  background-color: var(--bg-light);
+  border-left: 3px solid var(--primary);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.course-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.course-features {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.course-features li {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  padding-left: 22px;
+  position: relative;
+}
+
+.course-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.course-link {
+  margin-top: auto;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--primary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.course-link:hover {
+  color: var(--primary-dark);
+  transform: translateX(4px);
+}
