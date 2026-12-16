@@ -1,0 +1,55 @@
+/* ================= 1. DESIGN VARIABLES & RESET ================= */
+:root {
+  --primary: #1e3a8a;       /* Royal Navy Blue */
+  --primary-dark: #172554;  /* Deep Navy (Hover / Footer) */
+  --accent: #f59e0b;        /* Warm Gold */
+  --bg-light: #f8fafc;      /* Soft Light Section BG */
+  --white: #ffffff;
+  --text-dark: #0f172a;     /* Headings */
+  --text-muted: #475569;    /* Body Text */
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 72px 0;
+}
