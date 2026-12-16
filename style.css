@@ -1433,3 +1433,191 @@ body {
     font-size: 0.8rem;
   }
 }
+
+/* ================= 17. JAVASCRIPT INTERACTIVE UI & ANIMATIONS ================= */
+/* 1. Top Reading Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 1100;
+  transition: width 0.1s linear;
+}
+
+/* 2. Active Navbar Link Highlight */
+header nav a.active-link {
+  color: var(--primary);
+  font-weight: 700;
+  position: relative;
+}
+
+header nav a.active-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--accent);
+  border-radius: 999px;
+}
+
+/* 3. Navbar Scrolled Shadow */
+header.scrolled {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+/* 4. Mobile Dropdown Menu Open State */
+@media (max-width: 992px) {
+  header nav ul.mobile-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    padding: 20px 6%;
+    border-top: 1px solid var(--border);
+    border-bottom: 2px solid var(--primary);
+    box-shadow: 0 18px 32px rgba(15, 23, 42, 0.14);
+    z-index: 999;
+    animation: slideDownMenu 0.22s ease;
+  }
+
+  header nav ul.mobile-open li {
+    width: 100%;
+  }
+
+  header nav ul.mobile-open a {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  header nav ul.mobile-open li:last-child a {
+    border-bottom: none;
+  }
+}
+
+@keyframes slideDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5. Smooth Scroll-Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 6. Enquiry Form Highlight & Validation Feedback */
+.form-highlight {
+  animation: pulseHighlight 1.2s ease;
+}
+
+@keyframes pulseHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.18); }
+  100% { box-shadow: var(--shadow); }
+}
+
+.input-error {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+/* 7. Sleek Toast Popup Notification */
+.site-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+  border-left: 4px solid var(--accent);
+  z-index: 1200;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  max-width: 90%;
+  text-align: center;
+}
+
+.site-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.site-toast.error {
+  border-left-color: #ef4444;
+}
+
+/* 8. Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 78px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--white);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: all 0.25s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    bottom: 60px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
