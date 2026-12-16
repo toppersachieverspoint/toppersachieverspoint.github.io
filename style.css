@@ -1621,3 +1621,85 @@ header.scrolled {
     font-size: 1rem;
   }
 }
+
+/* ================= 18. COACHING BRAND LOGO (NAVBAR & FOOTER) ================= */
+header .container > a.brand,
+header .container > div.brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--white);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.22;
+}
+
+header .container > .brand .brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+header .container > .brand .brand-sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Footer Logo */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--white);
+  padding: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.footer-brand h3 {
+  margin-bottom: 0;
+}
+
+/* Mobile Navbar Logo Alignment */
+@media (max-width: 768px) {
+  header .container > a.brand,
+  header .container > div.brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  header .container > .brand .brand-name {
+    font-size: 0.92rem;
+  }
+
+  header .container > .brand .brand-sub {
+    font-size: 0.7rem;
+  }
+}

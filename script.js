@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const whatsappNumber = "918447283012";
       const message =
         `Hello Aman Sir,%0A` +
-        `I would like to enquire about the Free 2-Day Demo Class at *Topper's Achievers Point*.%0A%0A` +
+        `I would like to enquire about the Free 3-Day Demo Class at *Topper's Achievers Point*.%0A%0A` +
         `*Student / Parent Name:* ${encodeURIComponent(studentName)}%0A` +
         `*Phone Number:* ${encodeURIComponent(cleanDigits)}%0A` +
         `*Class:* ${encodeURIComponent(selectedClass)}%0A` +
