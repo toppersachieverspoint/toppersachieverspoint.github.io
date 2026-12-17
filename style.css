@@ -1809,3 +1809,77 @@ header nav a.brand.active-link::after { display: none; }
 .card-icon svg { width: 28px; height: 28px; }
 .course-card:hover .card-icon,
 .feature-card:hover .card-icon { transform: rotate(-8deg) scale(1.12); }
+
+/* ===== NO-BOX DESIGN ===== */
+#courses .course-card, #why-us .feature-card, #results .result-card, #reviews .review-card,
+.hero-stats .stat-item { background: none; border: 0; box-shadow: none; border-radius: 0; }
+
+/* Stats: bade numbers, beech mein line */
+.hero-stats { gap: 0; }
+.hero-stats .stat-item { text-align: center; border-left: 2px solid #fbbf24; }
+.hero-stats .stat-item:first-child { border-left: 0; }
+.hero-stats h2 { font-size: clamp(1.6rem, 4vw, 3rem); color: #9f1239; }
+
+/* Courses: zig-zag timeline */
+#courses .courses-grid { display: flex; flex-direction: column; gap: 30px; position: relative; }
+#courses .courses-grid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: linear-gradient(#0284c7, #059669, #ea580c, #7c3aed); }
+#courses .course-card { width: calc(50% - 50px); align-self: flex-start; padding: 0; position: relative; }
+#courses .course-card:nth-child(even) { align-self: flex-end; }
+#courses .card-icon { position: absolute; top: 0; right: -78px; margin: 0; border-radius: 50%; border: 6px solid #eef2ff; box-sizing: content-box; width: 44px; height: 44px; }
+#courses .course-card:nth-child(even) .card-icon { right: auto; left: -78px; }
+
+/* Why us: icon side mein, text saath */
+#why-us .feature-card { display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; align-content: start; padding: 10px; }
+#why-us .card-icon { grid-row: span 3; border-radius: 50%; width: 64px; height: 64px; }
+
+/* Results: score ke bade circle */
+#results .result-card { text-align: center; }
+#results .result-card * { color: #fff; }
+#results .result-score { width: 130px; height: 130px; margin: 14px auto; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 6px double #fbbf24; background: none; }
+
+/* Reviews: bada quote mark */
+#reviews .review-card { text-align: center; }
+#reviews .review-card::before { content: "“"; display: block; font-size: 5rem; line-height: .8; color: #be123c; }
+
+@media (max-width: 768px) {
+  .hero-stats .stat-item { border-left: 0; }
+  #courses .courses-grid::before { left: 24px; }
+  #courses .course-card, #courses .course-card:nth-child(even) { width: auto; align-self: stretch; padding-left: 70px; }
+  #courses .card-icon, #courses .course-card:nth-child(even) .card-icon { left: -2px; right: auto; }
+}
+
+/* ===== COURSE TABS + REVIEW SLIDER ===== */
+.hero-stats h2 { font-size: clamp(1.25rem, 2.6vw, 2.2rem); white-space: nowrap; }
+
+.class-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; }
+.class-tabs button { border: 0; cursor: pointer; font: inherit; font-weight: 600; padding: 11px 26px; border-radius: 999px; background: #fff; color: #9f1239; transition: 0.3s; }
+.class-tabs button.on { background: linear-gradient(90deg, #9f1239, #ea580c); color: #fff; transform: translateY(-3px); }
+
+#courses .courses-grid { display: block; max-width: 900px; margin: 0 auto; }
+#courses .courses-grid::before, #courses .card-icon { display: none; }
+#courses .course-card { display: none; }
+#courses .course-card.shown { display: block; position: relative; width: auto; padding: 0 0 0 300px; min-height: 260px; opacity: 1; transform: none; animation: slideIn 0.6s ease; }
+#courses .course-card.shown::before { content: attr(data-num); position: absolute; left: 0; top: 0; width: 270px; font-size: 6.5rem; font-weight: 800; line-height: 1; white-space: nowrap; background: linear-gradient(135deg, var(--c), #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(50px); } }
+
+/* Reviews: ek baar mein ek */
+#reviews .reviews-grid { display: grid; grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+#reviews .review-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(24px); transition: all 0.7s ease; font-size: 1.25rem; }
+#reviews .review-card.shown { opacity: 1; visibility: visible; transform: none; }
+#reviews .review-card::before { content: none; }
+
+@media (max-width: 768px) {
+  #courses .course-card.shown { padding: 90px 0 0; }
+  #courses .course-card.shown::before { font-size: 4.5rem; }
+}
+
+/* ===== COURSE ICON ===== */
+#courses .course-card.shown::before { content: none; }
+#courses .course-card.shown .card-icon { display: flex; position: absolute; left: 50px; right: auto; top: 50%; margin: -90px 0 0; width: 180px; height: 180px; border: 0; border-radius: 50%; box-sizing: border-box; color: #fff; background: linear-gradient(135deg, #9f1239, #ea580c); box-shadow: 0 0 0 18px rgba(234,88,12,.12), 0 0 0 36px rgba(159,18,57,.06); }
+#courses .course-card.shown .card-icon svg { width: 84px; height: 84px; }
+@media (max-width: 768px) {
+  #courses .course-card.shown { padding-top: 180px; }
+  #courses .course-card.shown .card-icon { left: 50%; top: 36px; margin: 0 0 0 -55px; width: 110px; height: 110px; }
+  #courses .course-card.shown .card-icon svg { width: 52px; height: 52px; }
+}
+#courses .course-card.shown h3, #courses .course-card.shown .course-link { color: #9f1239; }
