@@ -193,9 +193,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (classSelect) {
         if (title.includes("1st") || title.includes("5th")) {
-          classSelect.value = "Class 1-5 (All Subjects)";
+          classSelect.value = "Class 1–5 (All Subjects)";
         } else if (title.includes("6th") || title.includes("8th")) {
-          classSelect.value = "Class 6-8 (All Subjects)";
+          classSelect.value = "Class 6–8 (All Subjects)";
         } else if (title.includes("9th") || title.includes("10th")) {
           classSelect.value = "Class 9 (All Subjects)";
         } else if (title.includes("11th") || title.includes("12th")) {
