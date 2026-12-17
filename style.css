@@ -1773,3 +1773,28 @@ header .container > .brand .brand-sub {
 }
 .social-links a:hover { transform: translateY(-4px) scale(1.08); }
 .social-links svg { width: 21px; height: 21px; fill: #fff; }
+
+
+/* ===== FULL SCREEN SLIDER ===== */
+.promo { display: grid; overflow: hidden; }
+.promo-slide {
+  --c1: rgba(127,14,46,.88); --c2: rgba(234,88,12,.55);
+  grid-area: 1 / 1; min-height: calc(100vh - 76px); min-height: calc(100svh - 76px);
+  display: flex; align-items: center; padding: 40px 8%; color: #fff;
+  background-image: linear-gradient(100deg, var(--c1), var(--c2)), var(--photo),
+    linear-gradient(120deg, #9f1239, #ea580c);
+  background-size: cover; background-position: center;
+  opacity: 0; visibility: hidden; transform: scale(1.08);
+  transition: opacity 1s ease, visibility 1s, transform 4s ease;
+}
+.promo-slide:nth-child(2) { --c1: rgba(30,58,138,.88); --c2: rgba(124,58,237,.5); }
+.promo-slide:nth-child(3) { --c1: rgba(6,95,70,.88); --c2: rgba(8,145,178,.5); }
+.promo-slide.active { opacity: 1; visibility: visible; transform: none; }
+.promo-slide > div { max-width: 640px; }
+.promo-slide h2 { color: #fff; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.15; }
+.promo-slide p { font-size: clamp(1rem, 2vw, 1.3rem); margin-top: 14px; }
+.promo-slide a {
+  display: inline-block; margin-top: 24px; padding: 13px 28px;
+  border-radius: 999px; background: #fff; color: #111; font-weight: 600;
+}
+header nav a.brand.active-link::after { display: none; }

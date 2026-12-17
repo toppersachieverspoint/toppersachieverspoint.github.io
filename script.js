@@ -296,3 +296,29 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector(".footer-contact")?.insertAdjacentHTML("beforeend", html);
   document.querySelector(".contact-actions")?.insertAdjacentHTML("afterend", html);
 });
+
+
+/* ===== FULL SCREEN SLIDER ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = [
+    ["Admissions Open 2026–27", "Classes 1st to 12th • Free 3-Day Demo", "Book Free Demo", "1–12"],
+    ["Small Batches, Personal Attention", "Weekly tests and regular doubt clearing", "Explore Courses", "✓"],
+    ["Concepts First, Marks Follow", "Learn with Aman Sir • 7+ Years Experience", "Meet Your Mentor", "A+"]
+  ];
+  const links = ["#enquiry", "#courses", "#mentor"];
+  const box = document.createElement("div");
+  box.className = "promo";
+  box.innerHTML = slides.map(([title, text, btn, mark], i) =>
+    `<div class="promo-slide${i === 0 ? " active" : ""}" style="--photo:url('images/slide${i + 1}.jpg')">
+      <div><h2>${title}</h2><p>${text}</p><a href="${links[i]}">${btn} →</a></div>
+          </div>`).join("");
+  document.querySelector("#home")?.before(box);
+
+  const items = box.querySelectorAll(".promo-slide");
+  let current = 0;
+  setInterval(() => {
+    items[current].classList.remove("active");
+    current = (current + 1) % items.length;
+    items[current].classList.add("active");
+  }, 3000);
+});
