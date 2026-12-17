@@ -1935,3 +1935,39 @@ header nav a.brand.active-link::after { display: none; }
   #why-us .feature-card h3 { font-size: 0.75rem; line-height: 1.35; }
   #why-us .feature-card p { display: none; }
 }
+
+/* ===== OPENING + EXTRA ANIMATIONS ===== */
+#intro { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; background: linear-gradient(135deg, #4c0519, #9f1239 55%, #ea580c); transition: clip-path 0.8s ease-in-out; clip-path: circle(150% at 50% 50%); }
+#intro.open { clip-path: circle(0% at 50% 50%); }
+#intro img { width: 130px; height: 130px; border-radius: 50%; background: #fff; animation: logoIn 1s cubic-bezier(.2,1.6,.4,1) both; }
+#intro h2 { color: #fff; margin: 22px 0 18px; font-size: clamp(1.3rem, 5vw, 2.6rem); }
+#intro span { display: inline-block; animation: letterIn 0.5s ease both; }
+#intro i { display: block; width: 220px; height: 5px; margin: 0 auto; border-radius: 9px; background: #fbbf24; transform-origin: left; animation: load 2.3s ease both; }
+@keyframes logoIn { from { opacity: 0; scale: 0; rotate: -180deg; } }
+@keyframes letterIn { from { opacity: 0; translate: 0 24px; } }
+@keyframes load { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-icon { animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { translate: 0 -8px; } }
+
+  .btn, .promo-slide a { position: relative; overflow: hidden; transition: scale 0.25s, box-shadow 0.25s; }
+  .btn:hover, .promo-slide a:hover { scale: 1.06; box-shadow: 0 10px 24px rgba(159,18,57,.35); }
+  .btn::after { content: ""; position: absolute; top: 0; left: -80%; width: 40%; height: 100%; background: rgba(255,255,255,.45); transform: skewX(-20deg); animation: shine 3s infinite; }
+  @keyframes shine { 40%, 100% { left: 140%; } }
+
+  body > a:last-of-type { animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,.6); } 100% { box-shadow: 0 0 0 18px rgba(22,163,74,0); } }
+
+  .section-header h2::after { content: ""; display: block; width: 70px; height: 4px; margin: 12px auto 0; border-radius: 9px; background: linear-gradient(90deg, #9f1239, #f59e0b, #9f1239); background-size: 200%; animation: flow 2s linear infinite; }
+  @keyframes flow { to { background-position: 200% 0; } }
+
+  #why-us .feature-card, #results .result-card, .hero-stats .stat-item { transition: translate 0.3s, opacity 0.6s, transform 0.6s; }
+  #why-us .feature-card:hover, #results .result-card:hover, .hero-stats .stat-item:hover { translate: 0 -10px; }
+  #results .result-score { transition: rotate 0.6s, scale 0.3s; }
+  #results .result-card:hover .result-score { scale: 1.12; }
+  .hero-card { animation: float 5s ease-in-out infinite; }
+  #mentor .mentor-image img { transition: scale 0.5s; }
+  #mentor .mentor-image img:hover { scale: 1.05; }
+}
+#intro img { display: block; margin: 0 auto; }
