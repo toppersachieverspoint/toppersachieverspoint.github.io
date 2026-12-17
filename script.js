@@ -395,3 +395,18 @@ document.addEventListener("DOMContentLoaded", () => {
   intro.addEventListener("click", open, { once: true });
   setTimeout(open, 3800);
 });
+
+/* ===== SUBJECT BOOK STACK ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  const subjects = [
+    ["Maths", "English", "Hindi", "EVS"],
+    ["Maths", "Science", "English", "Social Science"],
+    ["Maths", "Science", "Social Science", "English"],
+    ["Economics", "Pol. Science", "History", "Geography", "Business Studies"]
+  ];
+  document.querySelectorAll("#courses .course-card").forEach((card, i) => {
+    if (!subjects[i]) return;
+    const books = subjects[i].map((name, n) => `<span style="--n:${n}">${name}</span>`).join("");
+    card.insertAdjacentHTML("afterbegin", `<div class="book-stack">${books}</div>`);
+  });
+});

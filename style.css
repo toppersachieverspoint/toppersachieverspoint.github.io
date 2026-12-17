@@ -2012,3 +2012,19 @@ header nav a.brand.active-link::after { display: none; }
 .epic-stage p { animation-delay: 2.6s; }
 .epic-stage h2 { display: flex; flex-wrap: wrap; justify-content: center; white-space: nowrap; }
 @media (max-width: 768px) { .epic-stage h2 { font-size: 1.55rem; flex-wrap: nowrap; gap: 0; } .epic-stage h2 span { white-space: pre; } }
+
+/* ===== SUBJECT BOOK STACK ===== */
+#courses .course-card.shown .card-icon { display: none; }
+.book-stack { position: absolute; left: 0; top: 0; bottom: 0; width: 260px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.book-stack span { width: 230px; padding: 13px 10px; border-radius: 6px 12px 12px 6px; text-align: center; font-weight: 700; color: #fff; background: #9f1239; border-left: 14px solid #fbbf24; box-shadow: 0 8px 14px rgba(76,5,25,.22); animation: bookDrop 0.5s ease both; animation-delay: calc(var(--n) * 0.1s); transition: translate 0.25s; }
+.book-stack span:nth-child(even) { width: 205px; background: #c2410c; translate: 14px 0; }
+.book-stack span:nth-child(3n) { width: 245px; background: #7f0e2e; translate: -8px 0; }
+.book-stack span:hover { translate: 24px 0; }
+@keyframes bookDrop { from { opacity: 0; transform: translateY(-30px); } }
+@media (max-width: 768px) {
+  #courses .course-card.shown { padding: 0; }
+  .book-stack { position: static; width: auto; margin-bottom: 22px; gap: 3px; }
+  .book-stack span { width: 180px; padding: 6px 8px; font-size: 0.8rem; border-left-width: 10px; }
+  .book-stack span:nth-child(even) { width: 160px; }
+  .book-stack span:nth-child(3n) { width: 195px; }
+}
