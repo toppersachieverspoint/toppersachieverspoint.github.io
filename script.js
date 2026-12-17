@@ -155,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const counterElements = document.querySelectorAll(
-    ".result-score strong, .result-score span:first-child, .score-badge strong, .score-badge span:first-child, .hero-stats h3, .hero-stats strong, .stats-grid h3, .stats-grid strong, .hero-grid + div h3, .hero-grid + div strong"
+    ".result-score strong, .result-score span:first-child, .score-badge strong, .score-badge span:first-child, .hero-stats h2, .hero-stats h3, .hero-stats strong, .stats-grid h3, .stats-grid strong, .hero-grid + div h3, .hero-grid + div strong"
   );
 
   const counterObserver = new IntersectionObserver(
