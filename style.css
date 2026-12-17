@@ -1762,3 +1762,14 @@ header .container > .brand .brand-sub {
 
 #results .result-score { background: linear-gradient(135deg, #be123c, #ea580c); }
 .stat-item:nth-child(even) { border-top-color: var(--primary); }
+
+
+/* ===== SOCIAL MEDIA ICONS ===== */
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.social-links a {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.25s ease;
+}
+.social-links a:hover { transform: translateY(-4px) scale(1.08); }
+.social-links svg { width: 21px; height: 21px; fill: #fff; }
