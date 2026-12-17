@@ -1715,3 +1715,50 @@ header .container > .brand .brand-sub {
 .footer-grid > .footer-brand p {
   width: 100%;
 }
+
+
+/* ===== COLOUR THEME (Step 1) ===== */
+:root {
+  --primary: #9f1239;
+  --primary-dark: #7f0e2e;
+  --primary-light: #fff1f2;
+  --accent: #f59e0b;
+}
+.hero { background: linear-gradient(135deg, #fff7ed, #ffe4e6 55%, #fef3c7); }
+.hero h1 {
+  background: linear-gradient(90deg, #9f1239, #ea580c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-card-header { background: linear-gradient(135deg, #9f1239, #ea580c); }
+.card-pill { color: #451a03; }
+.btn-primary, #contact form .btn { background: linear-gradient(90deg, #be123c, #ea580c); }
+
+/* Har section ka alag background */
+#courses { background: #eef2ff; }
+#why-us  { background: #ecfdf5; }
+#mentor  { background: #fff7ed; }
+#results { background: linear-gradient(135deg, #4c0519, #9f1239); }
+#results h2, #results .section-subtitle, #results .results-note { color: #fff; }
+#reviews { background: #faf5ff; }
+
+/* Har card ka alag colour */
+#courses .course-card { border: 0; border-top: 6px solid var(--c); }
+#courses .course-card:nth-child(1) { --c: #0284c7; }
+#courses .course-card:nth-child(2) { --c: #059669; }
+#courses .course-card:nth-child(3) { --c: #ea580c; }
+#courses .course-card:nth-child(4) { --c: #7c3aed; }
+#courses .course-card h3, #courses .course-link { color: var(--c); }
+
+#why-us .feature-card { background: #fff; border-top-color: var(--c); }
+#why-us .feature-card:nth-child(1) { --c: #e11d48; }
+#why-us .feature-card:nth-child(2) { --c: #ea580c; }
+#why-us .feature-card:nth-child(3) { --c: #d97706; }
+#why-us .feature-card:nth-child(4) { --c: #059669; }
+#why-us .feature-card:nth-child(5) { --c: #0284c7; }
+#why-us .feature-card:nth-child(6) { --c: #7c3aed; }
+#why-us .feature-card h3 { color: var(--c); }
+
+#results .result-score { background: linear-gradient(135deg, #be123c, #ea580c); }
+.stat-item:nth-child(even) { border-top-color: var(--primary); }
