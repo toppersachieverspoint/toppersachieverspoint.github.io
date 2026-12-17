@@ -376,25 +376,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 4000);
 });
 
-/* ===== EPIC OPENING ANIMATION ===== */
+/* ===== FINAL OPENING ANIMATION ===== */
 document.addEventListener("DOMContentLoaded", () => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const rnd = (n) => Math.random() * n;
   const intro = document.createElement("div");
   intro.id = "epic";
   const panels = Array.from({ length: 6 }, (_, i) => `<b style="--i:${i}"></b>`).join("");
-  const sparks = Array.from({ length: 70 }, () =>
-    `<s style="--a:${rnd(360)}deg;--d:${25 + rnd(55)}vmax;--t:${rnd(0.8)}s"></s>`).join("");
-  const words = ["Topper's", "Achievers", "Point"].map((w, i) =>
-    `<span style="animation-delay:${1.3 + i * 0.25}s">${w}</span>`).join(" ");
-  intro.innerHTML = `${panels}<div class="epic-stage">${sparks}
+  const name = [..."Topper's Achievers Point"].map((ch, i) =>
+    ch === " " ? "<span>&nbsp;</span>" : `<span style="animation-delay:${1 + i * 0.06}s">${ch}</span>`).join("");
+  intro.innerHTML = `${panels}<div class="epic-stage">
     <div class="epic-logo"><em></em><em></em><img src="images/logo.png" alt=""></div>
-    <h2>${words}</h2><p>Strong Concepts • Confident Toppers</p></div>`;
+    <h2 aria-label="Topper's Achievers Point">${name}</h2><p>Strong Concepts • Confident Toppers</p></div>`;
   document.body.appendChild(intro);
   const open = () => {
     intro.classList.add("open");
     setTimeout(() => intro.remove(), 1400);
   };
   intro.addEventListener("click", open, { once: true });
-  setTimeout(open, 3600);
+  setTimeout(open, 3800);
 });
